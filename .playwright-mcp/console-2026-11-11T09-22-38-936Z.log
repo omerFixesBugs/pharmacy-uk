@@ -1,0 +1,4 @@
+[     295ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/favicon.ico:1
+[    8288ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/delivery?_rsc=1p-R_iEY6bj0jY31:1
+[    8288ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/terms?_rsc=1p-R_iEY6bj0jY31:1
+[    8290ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/privacy?_rsc=1p-R_iEY6bj0jY31:1

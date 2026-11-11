@@ -1,0 +1,25 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - link "CarePoint Pharmacy" [ref=f2e5] [cursor=pointer]:
+        - /url: /
+      - navigation "Main" [ref=f2e10]:
+        - link "Categories" [ref=f2e11] [cursor=pointer]:
+          - /url: /categories
+      - search [ref=f2e12]:
+        - generic [ref=f2e13]:
+          - generic [ref=f2e14]: Search medicines and health products
+          - searchbox "Search medicines and health products" [ref=f2e15]
+      - link "Cart, 6 items" [ref=f2e16] [cursor=pointer]:
+        - /url: /cart
+        - generic [aria-hidden] [ref=f2e20]: "6"
+  - main [ref=f2e21]:
+    - generic [ref=f2e22]:
+      - heading "Your cart" [level=1] [ref=f2e23]
+      - generic "Loading your cart" [ref=f2e24]
+  - link "Chat with us on WhatsApp (opens in a new tab)" [ref=f2e27] [cursor=pointer]:
+    - /url: https://wa.me/447000000000?text=Hi%20CarePoint%20Pharmacy%2C%20I%20have%20a%20question%20about%20a%20product%20on%20your%20website.
+    - generic [ref=f2e30]: Chat with us
+  - alert [ref=f2e31]

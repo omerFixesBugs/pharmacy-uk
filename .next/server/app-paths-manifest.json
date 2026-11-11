@@ -1,0 +1,8 @@
+{
+  "/icon.svg/route": "app/icon.svg/route.js",
+  "/page": "app/page.js",
+  "/cart/page": "app/cart/page.js",
+  "/product/[slug]/page": "app/product/[slug]/page.js",
+  "/categories/page": "app/categories/page.js",
+  "/admin/page": "app/admin/page.js"
+}

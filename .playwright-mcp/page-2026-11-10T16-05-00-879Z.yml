@@ -1,0 +1,55 @@
+- generic [active] [ref=f9e1]:
+  - link "Skip to content" [ref=f9e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f9e3]:
+    - generic [ref=f9e4]:
+      - link "CarePoint Pharmacy" [ref=f9e5] [cursor=pointer]:
+        - /url: /
+      - navigation "Main" [ref=f9e10]:
+        - link "Categories" [ref=f9e11] [cursor=pointer]:
+          - /url: /categories
+      - link "Cart, 2 items" [ref=f9e12] [cursor=pointer]:
+        - /url: /cart
+        - generic [aria-hidden] [ref=f9e16]: "2"
+    - search [ref=f9e18]:
+      - generic [ref=f9e19]:
+        - generic [ref=f9e20]: Search medicines and health products
+        - searchbox "Search medicines and health products" [ref=f9e21]
+  - main [ref=f9e22]:
+    - generic [ref=f9e23]:
+      - navigation "Breadcrumb" [ref=f9e24]:
+        - list [ref=f9e25]:
+          - listitem [ref=f9e26]:
+            - link "Home" [ref=f9e27] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=f9e28]:
+            - link "Pain Relief" [ref=f9e31] [cursor=pointer]:
+              - /url: /category/pain-relief
+          - listitem [ref=f9e32]:
+            - generic [ref=f9e35]: Paracetamol 500mg
+      - generic [ref=f9e36]:
+        - region "Product images" [ref=f9e37]
+        - generic [ref=f9e43]:
+          - generic [ref=f9e44]:
+            - link "Pain Relief" [ref=f9e45] [cursor=pointer]:
+              - /url: /category/pain-relief
+            - heading "Paracetamol 500mg" [level=1] [ref=f9e46]
+          - generic [ref=f9e47]:
+            - paragraph [ref=f9e48]:
+              - generic [ref=f9e49]: £5.99
+            - generic [ref=f9e50]: In Stock
+          - generic [ref=f9e52]:
+            - generic [ref=f9e53]:
+              - button "Add to cart" [ref=f9e54] [cursor=pointer]
+              - link "Ask on WhatsApp (opens in a new tab)" [ref=f9e59] [cursor=pointer]:
+                - /url: https://wa.me/447000000000?text=Hi%20CarePoint%20Pharmacy%2C%20I%20am%20interested%20in%20Paracetamol%20500mg.%20Is%20this%20available%3F
+                - text: Ask on WhatsApp
+                - generic [ref=f9e62]: (opens in a new tab)
+            - paragraph [ref=f9e63]: Questions about this product? Message us and we'll help.
+          - complementary "Medical disclaimer" [ref=f9e64]:
+            - generic [ref=f9e69]:
+              - heading "Medical disclaimer" [level=2] [ref=f9e70]
+              - paragraph [ref=f9e71]: Always read the label. Consult your doctor or pharmacist if symptoms persist, or before use if you are pregnant, breastfeeding or taking other medicines.
+      - link "Ask about Paracetamol 500mg on WhatsApp (opens in a new tab)" [ref=f9e72] [cursor=pointer]:
+        - /url: https://wa.me/447000000000?text=Hi%20CarePoint%20Pharmacy%2C%20I%20am%20interested%20in%20Paracetamol%20500mg.%20Is%20this%20available%3F
+  - alert [ref=f9e75]

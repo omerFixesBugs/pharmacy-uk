@@ -1,0 +1,17 @@
+[  158406ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3124/delivery?_rsc=rwu5VT28ZerHQs0v:1
+[  158406ms] [ERROR] Failed to fetch RSC payload for http://localhost:3124/delivery. Falling back to browser navigation. TypeError: Failed to fetch
+    at y (http://localhost:3124/_next/static/chunks/255-73938ce8a8eac1ad.js:1:40384)
+    at async _ (http://localhost:3124/_next/static/chunks/255-73938ce8a8eac1ad.js:1:39242)
+    at async Object.o [as task] (http://localhost:3124/_next/static/chunks/255-73938ce8a8eac1ad.js:1:173196) @ http://localhost:3124/_next/static/chunks/255-73938ce8a8eac1ad.js:1
+[  158424ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3124/terms?_rsc=rwu5VT28ZerHQs0v:1
+[  158424ms] [ERROR] Failed to fetch RSC payload for http://localhost:3124/terms. Falling back to browser navigation. TypeError: Failed to fetch
+    at y (http://localhost:3124/_next/static/chunks/255-73938ce8a8eac1ad.js:1:40384)
+    at async _ (http://localhost:3124/_next/static/chunks/255-73938ce8a8eac1ad.js:1:39242)
+    at async Object.o [as task] (http://localhost:3124/_next/static/chunks/255-73938ce8a8eac1ad.js:1:173196) @ http://localhost:3124/_next/static/chunks/255-73938ce8a8eac1ad.js:1
+[ 1676521ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/product/ibuprofen-200mg?_rsc=DHLjNKPfwlGh0KoE:1
+[ 1707663ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/product/ibuprofen-200mg?_rsc=DHLjNKPfwlGh0KoE:1
+[ 1708252ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/product/ibuprofen-200mg?_rsc=DHLjNKPfwlGh0KoE:1
+[ 1737461ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/product/ibuprofen-200mg?_rsc=DHLjNKPfwlGh0KoE:1
+[ 1758389ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/product/ibuprofen-200mg?_rsc=DHLjNKPfwlGh0KoE:1
+[ 1787936ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/product/ibuprofen-200mg?_rsc=DHLjNKPfwlGh0KoE:1
+[ 1788288ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:3124/product/ibuprofen-200mg?_rsc=DHLjNKPfwlGh0KoE:1
