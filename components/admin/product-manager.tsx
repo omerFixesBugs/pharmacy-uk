@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Pencil, Plus, Trash2 } from "lucide-react";
 import { deleteProduct } from "@/lib/actions/admin.actions";
 import { formatGBP } from "@/lib/utils";
 import { ProductFormDialog, type EditableProduct } from "@/components/admin/product-form-dialog";
 import { StockToggle } from "@/components/admin/stock-toggle";
-import { ConfirmDeleteDialog, SuccessNotice } from "@/components/admin/ui";
+import { ConfirmDeleteDialog, StoreLink, SuccessNotice } from "@/components/admin/ui";
+import type { AdminSite } from "@/lib/site";
 
 export type AdminProduct = EditableProduct & { category: { name: string } | null };
 type Category = { id: string; name: string };
@@ -18,7 +18,7 @@ type Category = { id: string; name: string };
  * After each save, the Server Action revalidates and the table re-renders
  * with fresh server data.
  */
-export function ProductManager({ products, categories }: { products: AdminProduct[]; categories: Category[] }) {
+export function ProductManager({ site, products, categories }: { site: AdminSite; products: AdminProduct[]; categories: Category[] }) {
   const [form, setForm] = useState<{ open: boolean; product: EditableProduct | null }>({ open: false, product: null });
   const [deleting, setDeleting] = useState<AdminProduct | null>(null);
   const [notice, setNotice] = useState<{ message: string; slug?: string } | null>(null);
@@ -51,10 +51,10 @@ export function ProductManager({ products, categories }: { products: AdminProduc
         {notice && (
           <>
             {notice.message}
-            {notice.slug && (
-              <Link href={`/product/${notice.slug}`} target="_blank" className="underline underline-offset-2">
+            {notice.slug && site.storeUrl && (
+              <StoreLink site={site} path={`/product/${notice.slug}`} className="underline underline-offset-2">
                 View on store
-              </Link>
+              </StoreLink>
             )}
           </>
         )}
@@ -77,9 +77,9 @@ export function ProductManager({ products, categories }: { products: AdminProduc
             {products.map((p) => (
               <tr key={p.id} className="transition-colors hover:bg-secondary/30">
                 <td className="px-5 py-3.5">
-                  <Link href={`/product/${p.slug}`} target="_blank" className="font-semibold text-foreground hover:text-primary">
+                  <StoreLink site={site} path={`/product/${p.slug}`} className="font-semibold text-foreground hover:text-primary">
                     {p.name}
-                  </Link>
+                  </StoreLink>
                   <div className="text-xs text-muted-foreground">/{p.slug}</div>
                 </td>
                 <td className="px-5 py-3.5 text-muted-foreground">{p.category?.name ?? "—"}</td>
@@ -124,6 +124,7 @@ export function ProductManager({ products, categories }: { products: AdminProduc
       </div>
 
       <ProductFormDialog
+        site={site.id}
         open={form.open}
         product={form.product}
         categories={categories}

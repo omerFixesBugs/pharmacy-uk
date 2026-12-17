@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
 import { LoginForm } from "@/components/admin/login-form";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -17,7 +16,7 @@ export default async function AdminLoginPage({ searchParams }: Props) {
           <ShieldCheck aria-hidden className="size-5" />
         </span>
         <h1 className="mt-5 text-2xl">Admin sign in</h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">{site.name} staff only.</p>
+        <p className="mt-1.5 text-sm text-muted-foreground">Staff only.</p>
         <div className="mt-6">
           <LoginForm initialError={error === "forbidden" ? "This account doesn't have admin access." : undefined} />
         </div>

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { BadgeCheck, ShieldCheck } from "lucide-react";
 import Image from "next/image";
-import { compliance as COMPLIANCE, complianceComplete, site } from "@/lib/site";
+import type { Site } from "@/lib/site";
 import { enquiryText, whatsappHref } from "@/lib/whatsapp";
 
-const LINKS = [
+const footerColumns = (site: Site) => [
   {
     title: "Shop",
     items: [
@@ -17,7 +17,7 @@ const LINKS = [
     title: "Help",
     items: [
       { label: "Delivery", href: "/delivery" },
-      ...(site.whatsappNumber ? [{ label: "Contact us", href: whatsappHref(enquiryText()) }] : []),
+      ...(site.whatsappNumber ? [{ label: "Contact us", href: whatsappHref(site, enquiryText(site)) }] : []),
     ],
   },
   {
@@ -32,7 +32,9 @@ const LINKS = [
 const TODO = <span className="italic text-muted-foreground/80">To be added</span>;
 
 /** Server Component: no JS shipped. */
-export function SiteFooter() {
+export function SiteFooter({ site }: { site: Site }) {
+  const COMPLIANCE = site.compliance;
+  const LINKS = footerColumns(site);
   return (
     <footer data-storefront className="border-t bg-secondary/40">
       <div className="container grid gap-10 py-12 md:grid-cols-[1.2fr_2fr] md:py-16">
@@ -70,7 +72,7 @@ export function SiteFooter() {
       {/* Regulatory compliance */}
       <section aria-labelledby="compliance-title" className="border-t">
         <div className="container grid gap-6 py-8 md:grid-cols-[auto_1fr] md:items-center md:gap-10">
-          <MhraLogoSlot />
+          <MhraLogoSlot compliance={COMPLIANCE} />
           <div>
             <h2 id="compliance-title" className="flex items-center gap-2 text-sm font-semibold text-foreground">
               <ShieldCheck aria-hidden className="size-4 text-success" />
@@ -90,7 +92,7 @@ export function SiteFooter() {
         <div className="container flex flex-col gap-2 py-6 text-xs leading-relaxed text-muted-foreground md:flex-row md:items-center md:justify-between">
           <p className="flex items-start gap-2 font-medium text-foreground/80">
             <BadgeCheck aria-hidden className="mt-px size-4 shrink-0 text-primary" />
-            {complianceComplete
+            {site.complianceComplete
               ? "This website operates in compliance with UK regulations. Medicines are supplied subject to pharmacist approval."
               : "Medicines are supplied subject to pharmacist approval."}
           </p>
@@ -104,7 +106,7 @@ export function SiteFooter() {
 }
 
 /** Placeholder until the real MHRA logo (linked to the register entry) is added. */
-function MhraLogoSlot() {
+function MhraLogoSlot({ compliance: COMPLIANCE }: { compliance: Site["compliance"] }) {
   const box = COMPLIANCE.mhraLogoUrl ? (
     // Plain-sized image: the MHRA logo must be shown unaltered.
     <Image src={COMPLIANCE.mhraLogoUrl} alt="MHRA registered online seller of medicines" width={160} height={80} unoptimized className="h-20 w-auto" />

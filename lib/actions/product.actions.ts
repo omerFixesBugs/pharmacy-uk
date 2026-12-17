@@ -2,7 +2,6 @@ import "server-only";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { supabase } from "@/lib/supabase";
-import { site } from "@/lib/site";
 
 /*
  * Server-only data access for the storefront.
@@ -72,7 +71,7 @@ const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /** A category plus its products (in-stock first, then A–Z), or null if no such category. */
 export const getProductsByCategory = cache(
-  async (categorySlug: string): Promise<CategoryWithProducts | null> => {
+  async (siteId: string, categorySlug: string): Promise<CategoryWithProducts | null> => {
     if (!SLUG_RE.test(categorySlug)) return null;
 
     // One round trip: PostgREST embeds the related products via the FK.
@@ -82,7 +81,7 @@ export const getProductsByCategory = cache(
         `id, name, slug, description, image_url, meta_title, meta_description,
          products (${PRODUCT_SUMMARY})`,
       )
-      .eq("site", site.id)
+      .eq("site", siteId)
       .eq("slug", categorySlug)
       // Enum order is 'In Stock' < 'Out of Stock', so available items lead.
       .order("stock_status", { referencedTable: "products" })
@@ -95,7 +94,7 @@ export const getProductsByCategory = cache(
 );
 
 /** Full product details plus its category (for breadcrumbs), or null if not found. */
-export const getProductBySlug = cache(async (slug: string): Promise<Product | null> => {
+export const getProductBySlug = cache(async (siteId: string, slug: string): Promise<Product | null> => {
   if (!SLUG_RE.test(slug)) return null;
 
   const { data, error } = await supabase
@@ -104,7 +103,7 @@ export const getProductBySlug = cache(async (slug: string): Promise<Product | nu
       `${PRODUCT_SUMMARY}, description, meta_title, meta_description,
        category:categories (name, slug)`,
     )
-    .eq("site", site.id)
+    .eq("site", siteId)
     .eq("slug", slug)
     .maybeSingle();
 
@@ -113,11 +112,11 @@ export const getProductBySlug = cache(async (slug: string): Promise<Product | nu
 });
 
 /** All categories A–Z with their product counts (for the index page and homepage). */
-export const getCategories = cache(async (): Promise<CategorySummary[]> => {
+export const getCategories = cache(async (siteId: string): Promise<CategorySummary[]> => {
   const { data, error } = await supabase
     .from("categories")
     .select("id, name, slug, description, image_url, products(count)")
-    .eq("site", site.id)
+    .eq("site", siteId)
     .order("name");
 
   if (error) throw new Error(`getCategories: ${error.message}`);
@@ -132,11 +131,11 @@ export const getCategories = cache(async (): Promise<CategorySummary[]> => {
  * ponytail: "popular" = newest in-stock items. Switch to an is_featured column
  * or a sales ranking once real order data exists.
  */
-export const getPopularProducts = cache(async (limit = 8): Promise<ProductSummary[]> => {
+export const getPopularProducts = cache(async (siteId: string, limit = 8): Promise<ProductSummary[]> => {
   const { data, error } = await supabase
     .from("products")
     .select(PRODUCT_SUMMARY)
-    .eq("site", site.id)
+    .eq("site", siteId)
     .eq("stock_status", "In Stock")
     .order("created_at", { ascending: false })
     .limit(limit);
@@ -150,10 +149,10 @@ export const getPopularProducts = cache(async (limit = 8): Promise<ProductSummar
  * out: their pages are noindex (thin content), so listing them would conflict.
  * ponytail: one query per table, fine up to the 50k-URL sitemap limit.
  */
-export async function getSitemapData() {
+export async function getSitemapData(siteId: string) {
   const [products, categories] = await Promise.all([
-    supabase.from("products").select("slug, updated_at").eq("site", site.id),
-    supabase.from("categories").select("slug, updated_at, products(count)").eq("site", site.id),
+    supabase.from("products").select("slug, updated_at").eq("site", siteId),
+    supabase.from("categories").select("slug, updated_at, products(count)").eq("site", siteId),
   ]);
   if (products.error) throw new Error(`getSitemapData products: ${products.error.message}`);
   if (categories.error) throw new Error(`getSitemapData categories: ${categories.error.message}`);
@@ -188,12 +187,12 @@ export function normaliseSearchQuery(raw: string) {
  * full-text search or pg_trgm once the catalogue or traffic grows.
  */
 const searchProductsCached = unstable_cache(
-  async (term: string): Promise<ProductSummary[]> => {
+  async (siteId: string, term: string): Promise<ProductSummary[]> => {
     const pattern = `"%${term}%"`; // quoted: the term may contain spaces
     const { data, error } = await supabase
       .from("products")
       .select(PRODUCT_SUMMARY)
-      .eq("site", site.id)
+      .eq("site", siteId)
       .or(`name.ilike.${pattern},description.ilike.${pattern}`)
       .order("stock_status")
       .order("name")
@@ -202,12 +201,12 @@ const searchProductsCached = unstable_cache(
     if (error) throw new Error(`searchProducts("${term}"): ${error.message}`);
     return (data ?? []) as ProductSummary[];
   },
-  ["search-products", site.id],
+  ["search-products"], // unstable_cache adds the arguments (siteId, term) to the key
   { revalidate: 60 },
 );
 
 /** Products whose name or description contains the query (in-stock first). */
-export async function searchProducts(query: string): Promise<ProductSummary[]> {
+export async function searchProducts(siteId: string, query: string): Promise<ProductSummary[]> {
   const term = normaliseSearchQuery(query);
-  return term ? searchProductsCached(term) : [];
+  return term ? searchProductsCached(siteId, term) : [];
 }

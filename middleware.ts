@@ -1,11 +1,13 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { normaliseHost } from "@/lib/site-host";
 
 /*
- * Guards /admin. Runs only on /admin routes (see `matcher`), so storefront
- * pages are untouched and stay statically cached.
+ * Storefront: rewrites /path to /<host>/path, so app/[host]/ renders the site
+ * that owns the visitor's domain (lib/site.ts). No database call here; pages
+ * resolve the host and stay statically cached per site.
  *
- * It does two things:
+ * /admin: guarded below. It does two things:
  *  1. Refreshes the Supabase session cookie (access tokens last ~1h).
  *  2. Sends anyone who isn't a signed-in admin to /admin/login.
  *
@@ -13,6 +15,30 @@ import { createServerClient } from "@supabase/ssr";
  * check again with getAdmin(), and the database's RLS rejects non-admin writes.
  */
 export async function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  const host = normaliseHost(request.headers.get("host"));
+  if (!host) return new NextResponse("Bad host", { status: 400 });
+  const isAdminPath = pathname === "/admin" || pathname.startsWith("/admin/");
+
+  // With ADMIN_HOST set (e.g. admin.theircompany.co.uk), the dashboard lives
+  // only there: that host has no shop, and shop domains have no /admin.
+  // Unset (local dev), /admin works on any host.
+  if (ADMIN_HOST) {
+    if (host === ADMIN_HOST && !isAdminPath) return NextResponse.redirect(new URL("/admin", request.url));
+    if (host !== ADMIN_HOST && isAdminPath) return rewriteToSite(request, host); // → the site's 404 page
+  }
+  return isAdminPath ? guardAdmin(request) : rewriteToSite(request, host);
+}
+
+const ADMIN_HOST = normaliseHost(process.env.ADMIN_HOST);
+
+function rewriteToSite(request: NextRequest, host: string) {
+  const url = request.nextUrl.clone();
+  url.pathname = `/${host}${request.nextUrl.pathname}`;
+  return NextResponse.rewrite(url);
+}
+
+async function guardAdmin(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -48,4 +74,8 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
-export const config = { matcher: ["/admin", "/admin/:path*"] };
+// Everything except Next's own assets and static files from public/ and app/icon.svg.
+// robots.txt and sitemap.xml are per site, so they ARE rewritten.
+export const config = {
+  matcher: ["/((?!_next/|api/|favicon\\.ico|icon\\.svg|.*\\.(?:png|jpe?g|gif|webp|avif|svg|ico|woff2?)$).*)"],
+};

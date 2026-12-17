@@ -7,7 +7,7 @@ import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { getCartProducts } from "@/lib/actions/cart.actions";
 import type { ProductSummary } from "@/lib/actions/product.actions";
 import { MAX_QUANTITY, useCart, useCartHydrated } from "@/lib/cart-store";
-import { site } from "@/lib/site";
+import type { SiteContact } from "@/lib/site";
 import { formatGBP } from "@/lib/utils";
 import { orderText, subtotalPence, whatsappHref } from "@/lib/whatsapp";
 import { ImagePlaceholder, StockBadge } from "@/components/product-ui";
@@ -23,7 +23,7 @@ import { WhatsAppIcon } from "@/components/whatsapp-button";
  * Hydration: the server renders the skeleton, and so does the first client
  * render (hydrated = false), so the HTML matches exactly.
  */
-export function CartView() {
+export function CartView({ site }: { site: SiteContact }) {
   const hydrated = useCartHydrated();
   const items = useCart((s) => s.items);
   const setQuantity = useCart((s) => s.setQuantity);
@@ -43,7 +43,7 @@ export function CartView() {
     }
     let cancelled = false;
     setFailed(false);
-    getCartProducts(idsKey.split(","))
+    getCartProducts(site.id, idsKey.split(","))
       .then((rows) => {
         if (!cancelled) setFetched({ key: idsKey, products: new Map(rows.map((p) => [p.id, p])) });
       })
@@ -53,7 +53,7 @@ export function CartView() {
     return () => {
       cancelled = true;
     };
-  }, [hydrated, idsKey]);
+  }, [hydrated, idsKey, site.id]);
 
   // Drop items the database no longer has (deleted products), and tell the shopper.
   useEffect(() => {
@@ -187,7 +187,7 @@ export function CartView() {
 
         {site.whatsappNumber && orderable.length > 0 ? (
           <a
-            href={whatsappHref(orderText(orderable))}
+            href={whatsappHref(site, orderText(site, orderable))}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-[#1da851] px-5 text-base font-semibold text-white shadow-soft transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:bg-[#178f45] hover:shadow-lifted active:translate-y-0"

@@ -86,11 +86,6 @@
     display: none;
   }
 
-  /* Admin area (app/admin/layout.tsx): hide the storefront header, footer and WhatsApp button. */
-  body:has([data-admin]) :is([data-storefront], [data-whatsapp]) {
-    display: none;
-  }
-
   /* Hero dispensing label: one settle-in on load, the page's only ambient motion. */
   @keyframes label-settle {
     from { opacity: 0; transform: translateY(12px) rotate(-6deg); }

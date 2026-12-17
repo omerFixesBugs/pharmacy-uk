@@ -1,9 +1,9 @@
-import { site } from "@/lib/site";
+import type { SiteContact } from "@/lib/site";
 import { enquiryText, whatsappHref } from "@/lib/whatsapp";
 
 /**
  * Floating WhatsApp button. Zero client JS: a plain link with CSS motion.
- * Renders nothing until NEXT_PUBLIC_WHATSAPP_NUMBER is set.
+ * Renders nothing until the site has a WhatsApp number (dashboard settings).
  *
  * How the product message reaches it: the root layout renders the generic
  * button on every page. The product page renders a second one with
@@ -12,12 +12,12 @@ import { enquiryText, whatsappHref } from "@/lib/whatsapp";
  * the current page, so client-side navigation switches back automatically.
  * No context, no client state.
  */
-export function WhatsAppButton({ productName }: { productName?: string }) {
+export function WhatsAppButton({ site, productName }: { site: SiteContact; productName?: string }) {
   if (!site.whatsappNumber) return null;
 
   return (
     <a
-      href={whatsappHref(enquiryText(productName))}
+      href={whatsappHref(site, enquiryText(site, productName))}
       target="_blank"
       rel="noopener noreferrer"
       data-whatsapp={productName ? "product" : "global"}
@@ -37,12 +37,12 @@ export function WhatsAppButton({ productName }: { productName?: string }) {
 }
 
 /** Inline, full-width enquiry button for the product page's buy box. */
-export function WhatsAppEnquiry({ productName, outOfStock }: { productName: string; outOfStock: boolean }) {
+export function WhatsAppEnquiry({ site, productName, outOfStock }: { site: SiteContact; productName: string; outOfStock: boolean }) {
   if (!site.whatsappNumber) return null;
 
   return (
     <a
-      href={whatsappHref(enquiryText(productName))}
+      href={whatsappHref(site, enquiryText(site, productName))}
       target="_blank"
       rel="noopener noreferrer"
       // Secondary action: "Add to cart" is the primary button beside it.

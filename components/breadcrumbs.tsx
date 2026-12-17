@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
-import { site } from "@/lib/site";
 
 type Crumb = { name: string; href?: string };
 
@@ -10,7 +9,8 @@ type Crumb = { name: string; href?: string };
  * which Google shows in place of the raw URL in search results.
  * The last crumb (current page) has no href.
  */
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
+/** `siteUrl`: the site origin, so the structured data has absolute URLs (Google requires them). */
+export function Breadcrumbs({ items, siteUrl }: { items: Crumb[]; siteUrl: string }) {
   return (
     <>
       <nav aria-label="Breadcrumb">
@@ -40,7 +40,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
             "@type": "ListItem",
             position: i + 1,
             name: item.name,
-            ...(item.href && { item: new URL(item.href, site.url).toString() }),
+            ...(item.href && { item: new URL(item.href, siteUrl).toString() }),
           })),
         }}
       />

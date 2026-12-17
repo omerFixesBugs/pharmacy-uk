@@ -21,10 +21,10 @@ export function legalMetadata(title: string, path: string): Metadata {
  * in by each page with the client's approved text, then delete the notice and
  * the noindex in legalMetadata.
  */
-export function LegalPage({ title, sections }: { title: string; sections: LegalSection[] }) {
+export function LegalPage({ title, sections, siteUrl }: { title: string; sections: LegalSection[]; siteUrl: string }) {
   return (
     <div className="container max-w-3xl py-8 md:py-12">
-      <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: title }]} />
+      <Breadcrumbs siteUrl={siteUrl} items={[{ name: "Home", href: "/" }, { name: title }]} />
 
       <article className="mt-6">
         <h1 className="text-3xl md:text-4xl">{title}</h1>

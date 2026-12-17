@@ -29,12 +29,14 @@ export type EditableProduct = {
  * survive a failed save.
  */
 export function ProductFormDialog({
+  site,
   open,
   product,
   categories,
   onClose,
   onSaved,
 }: {
+  site: string;
   open: boolean;
   product: EditableProduct | null;
   categories: { id: string; name: string }[];
@@ -67,6 +69,7 @@ export function ProductFormDialog({
     >
       {/* key: a fresh form each time it opens, so cancelled edits never linger. */}
       <form key={open ? (product?.id ?? "new") : "closed"} onSubmit={onSubmit} className="flex max-h-[85dvh] flex-col">
+        <input type="hidden" name="site" value={site} />
         <header className="flex items-center justify-between border-b px-6 py-4">
           <h2 id="product-form-title" className="truncate text-lg">
             {editing ? `Edit ${product.name}` : "Add new product"}
@@ -125,7 +128,7 @@ export function ProductFormDialog({
                 <option>Out of Stock</option>
               </select>
             </label>
-            <ImageField label="Main image" name="image_url" folder="products" defaultValue={product?.image_urls[0]} className="sm:col-span-2" />
+            <ImageField site={site} label="Main image" name="image_url" folder="products" defaultValue={product?.image_urls[0]} className="sm:col-span-2" />
             <label className="grid content-start gap-1.5 text-sm font-medium sm:col-span-2">
               Description
               <textarea name="description" rows={4} defaultValue={product?.description ?? ""} className={`${inputClass} h-auto py-2.5`} />

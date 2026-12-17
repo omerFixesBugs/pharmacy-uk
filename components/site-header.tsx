@@ -2,7 +2,7 @@ import Link from "next/link";
 import Form from "next/form";
 import { Search } from "lucide-react";
 import { CartButton } from "@/components/cart-button";
-import { site } from "@/lib/site";
+import type { SiteContact } from "@/lib/site";
 
 /**
  * Sticky, translucent header. This is a Server Component, so only CartButton
@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
  * before JS loads, and next/form turns it into a client-side navigation
  * once JS is ready.
  */
-export function SiteHeader() {
+export function SiteHeader({ site }: { site: SiteContact }) {
   return (
     <header data-storefront className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
       <div className="container flex h-16 items-center gap-3 md:h-[72px] md:gap-8">

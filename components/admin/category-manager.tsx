@@ -1,10 +1,10 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import Link from "next/link";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { createCategory, deleteCategory, updateCategory } from "@/lib/actions/admin.actions";
-import { ConfirmDeleteDialog, dialogClass, Field, ImageField, inputClass, runAction, SuccessNotice, useModal } from "@/components/admin/ui";
+import { ConfirmDeleteDialog, dialogClass, Field, ImageField, inputClass, runAction, StoreLink, SuccessNotice, useModal } from "@/components/admin/ui";
+import type { AdminSite } from "@/lib/site";
 
 export type AdminCategory = {
   id: string;
@@ -18,7 +18,7 @@ export type AdminCategory = {
 };
 
 /** Categories table with Add / Edit / Delete, same patterns as ProductManager. */
-export function CategoryManager({ categories }: { categories: AdminCategory[] }) {
+export function CategoryManager({ site, categories }: { site: AdminSite; categories: AdminCategory[] }) {
   const [form, setForm] = useState<{ open: boolean; category: AdminCategory | null }>({ open: false, category: null });
   const [deleting, setDeleting] = useState<AdminCategory | null>(null);
   const [notice, setNotice] = useState<{ message: string; slug?: string } | null>(null);
@@ -50,10 +50,10 @@ export function CategoryManager({ categories }: { categories: AdminCategory[] })
         {notice && (
           <>
             {notice.message}
-            {notice.slug && (
-              <Link href={`/category/${notice.slug}`} target="_blank" className="underline underline-offset-2">
+            {notice.slug && site.storeUrl && (
+              <StoreLink site={site} path={`/category/${notice.slug}`} className="underline underline-offset-2">
                 View on store
-              </Link>
+              </StoreLink>
             )}
           </>
         )}
@@ -75,9 +75,9 @@ export function CategoryManager({ categories }: { categories: AdminCategory[] })
             {categories.map((c) => (
               <tr key={c.id} className="transition-colors hover:bg-secondary/30">
                 <td className="px-5 py-3.5">
-                  <Link href={`/category/${c.slug}`} target="_blank" className="font-semibold text-foreground hover:text-primary">
+                  <StoreLink site={site} path={`/category/${c.slug}`} className="font-semibold text-foreground hover:text-primary">
                     {c.name}
-                  </Link>
+                  </StoreLink>
                   <div className="text-xs text-muted-foreground">/{c.slug}</div>
                 </td>
                 <td className="max-w-xs px-5 py-3.5 text-muted-foreground">
@@ -124,6 +124,7 @@ export function CategoryManager({ categories }: { categories: AdminCategory[] })
       </div>
 
       <CategoryFormDialog
+        site={site.id}
         open={form.open}
         category={form.category}
         onClose={() => setForm((f) => ({ ...f, open: false }))}
@@ -154,11 +155,13 @@ export function CategoryManager({ categories }: { categories: AdminCategory[] })
 }
 
 function CategoryFormDialog({
+  site,
   open,
   category,
   onClose,
   onSaved,
 }: {
+  site: string;
   open: boolean;
   category: AdminCategory | null;
   onClose: () => void;
@@ -185,6 +188,7 @@ function CategoryFormDialog({
   return (
     <dialog ref={ref} onClose={onClose} aria-labelledby="category-form-title" className={`${dialogClass} max-w-2xl p-0`}>
       <form key={open ? (category?.id ?? "new") : "closed"} onSubmit={onSubmit} className="flex max-h-[85dvh] flex-col">
+        <input type="hidden" name="site" value={site} />
         <header className="flex items-center justify-between border-b px-6 py-4">
           <h2 id="category-form-title" className="truncate text-lg">
             {editing ? `Edit ${category.name}` : "Add new category"}
@@ -211,7 +215,7 @@ function CategoryFormDialog({
               defaultValue={category?.slug}
               hint={editing ? "Changing this changes the category's web address." : "Optional. Generated from the name."}
             />
-            <ImageField label="Category image" name="image_url" folder="categories" defaultValue={category?.image_url} className="sm:col-span-2" />
+            <ImageField site={site} label="Category image" name="image_url" folder="categories" defaultValue={category?.image_url} className="sm:col-span-2" />
             <label className="grid content-start gap-1.5 text-sm font-medium sm:col-span-2">
               Description
               <textarea name="description" rows={3} defaultValue={category?.description ?? ""} className={`${inputClass} h-auto py-2.5`} />

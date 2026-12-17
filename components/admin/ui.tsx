@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { CheckCircle2, ImageIcon, Loader2, TriangleAlert, Upload } from "lucide-react";
 import { uploadImage, type ActionResult } from "@/lib/actions/admin.actions";
+import type { AdminSite } from "@/lib/site";
 
 /*
  * Shared admin building blocks (products + categories).
@@ -66,15 +67,18 @@ export function Field({
  * Submits as a normal input named `name`, so the save actions are unchanged.
  */
 export function ImageField({
+  site,
   name,
   label,
   folder,
   defaultValue,
   className,
 }: {
+  /** Which website's folder the upload goes into. */
+  site: string;
   name: string;
   label: string;
-  folder: "products" | "categories";
+  folder: "products" | "categories" | "site";
   defaultValue?: string | null;
   className?: string;
 }) {
@@ -89,6 +93,7 @@ export function ImageField({
     const data = new FormData();
     data.set("file", file);
     data.set("folder", folder);
+    data.set("site", site);
     startUpload(async () => {
       const result = await runAction(() => uploadImage(data));
       if (result.ok) setUrl(result.url);
@@ -252,5 +257,18 @@ export function ConfirmDeleteDialog({
         )}
       </div>
     </dialog>
+  );
+}
+
+/**
+ * Link to a page on the website being edited. The dashboard runs on its own
+ * domain, so links must be absolute. Plain text until the site has a domain.
+ */
+export function StoreLink({ site, path, className, children }: { site: AdminSite; path: string; className?: string; children: React.ReactNode }) {
+  if (!site.storeUrl) return <span className={className}>{children}</span>;
+  return (
+    <a href={`${site.storeUrl}${path}`} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+    </a>
   );
 }
