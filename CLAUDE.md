@@ -93,7 +93,7 @@ delivery) before they go live, and put production on the client's accounts.
 ## Links
 
 - Client meeting checklist (Claude artifact): https://claude.ai/artifact/6tq6dVwDw1wGmMyybV6QsR
-- GitHub: https://github.com/Omer4ruq/pharmacy-uk
+- GitHub: https://github.com/omerFixesBugs/pharmacy-uk
 
 ## Working conventions
 
