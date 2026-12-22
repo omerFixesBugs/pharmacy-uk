@@ -1,9 +1,0 @@
-{
-  "/icon.svg/route": "app/icon.svg/route.js",
-  "/[host]/page": "app/[host]/page.js",
-  "/[host]/categories/page": "app/[host]/categories/page.js",
-  "/admin/page": "app/admin/page.js",
-  "/admin/login/page": "app/admin/login/page.js",
-  "/admin/[site]/page": "app/admin/[site]/page.js",
-  "/admin/new/page": "app/admin/new/page.js"
-}

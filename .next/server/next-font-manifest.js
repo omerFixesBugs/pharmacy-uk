@@ -1,1 +1,0 @@
-self.__NEXT_FONT_MANIFEST="{\"pages\":{},\"app\":{\"/Users/omer.f/Desktop/personal/medicine/app/layout\":[\"static/media/bc08e10e1c60a660-s.p.woff2\",\"static/media/9816a0e0ed309b6c-s.p.woff2\",\"static/media/91601dd83defba07-s.p.woff2\"]},\"appUsingSizeAdjust\":true,\"pagesUsingSizeAdjust\":false}"
